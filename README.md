@@ -8,8 +8,8 @@ Take the file for your system from the [latest release](https://github.com/Grubs
 | --- | --- |
 | Windows 10 and 11 | `Porter-VERSION-setup.exe` |
 | Mac with macOS 11 or later, Apple or Intel | `Porter-VERSION.dmg` |
-| Ubuntu or Debian with a desktop | `porter_VERSION_amd64.deb` |
-| Ubuntu or Debian server without a screen | `porter-server_VERSION_amd64.deb` |
+| Ubuntu 22.04 or Debian 12, or later, with a desktop | `porter_VERSION_amd64.deb` |
+| The same systems without a screen, such as a server | `porter-server_VERSION_amd64.deb` |
 
 Neither Microsoft nor Apple knows who makes Porter, so Windows and macOS warn you the first time. Every release shows the SHA-256 checksum of each file, so that you can check your download.
 
