@@ -1,0 +1,39 @@
+# A pull request that changes release/porter.json brings a new version of Porter. This checks it, and publishes it once it is merged.
+# The installers wait in a branch named files-VERSION, which is removed afterwards.
+name: Release
+on:
+  pull_request:
+    paths: [release/porter.json]
+  push:
+    branches: [main]
+    paths: [release/porter.json]
+permissions: {}
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { contents: read }
+    steps:
+      - name: Check the signature and every file
+        run: |
+          git init -q . && git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA" && git checkout -q --detach FETCH_HEAD
+          version=$(release/get.sh "$RUNNER_TEMP")
+          { echo "Merging this publishes Porter $version."; echo; cat "$RUNNER_TEMP/notes.md"; } | tee -a "$GITHUB_STEP_SUMMARY"
+  publish:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { contents: write }
+    concurrency: publish
+    steps:
+      - name: Check again, then publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git init -q . && git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA" && git checkout -q --detach FETCH_HEAD
+          version=$(release/get.sh "$RUNNER_TEMP")
+          # The page is a draft until every file is there, so no Porter sees half a release.
+          gh release create "v$version" --target "$GITHUB_SHA" --title "Porter $version" --notes-file "$RUNNER_TEMP/notes.md" --latest "$RUNNER_TEMP"/files/* release/porter.json
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/files-$version"
