@@ -14,3 +14,7 @@ Take the file for your system from the [latest release](https://github.com/Grubs
 Neither Microsoft nor Apple knows who makes Porter, so Windows and macOS warn you the first time. Every release shows the SHA-256 checksum of each file, so that you can check your download.
 
 After that, Porter looks for a new version once a day. It installs one only when you press Update, and only if its signature is right. `porter.json` in each release is the signed list that it checks.
+
+## How a version gets here
+
+The maker signs the list of files on a Mac. A pull request then brings that list as `release/porter.json`, and the installers wait in a branch named `files-VERSION`. GitHub checks the signature and every file, and publishes the release when the pull request is merged. `release/check.py` has the checks.
