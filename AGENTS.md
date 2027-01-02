@@ -90,6 +90,8 @@ On a Linux server, first check that the account can write to the folders: `test 
 
 The setup works when the list of torrents appears. Let the person copy one small torrent that is finished. It should end under **On your PC**, or **On your Mac**.
 
+The README names the headings on the settings page. From version 0.5.2, the menu beside that page has shorter names for some of them: **Your phone** is **Porter on your phone**, and **Log** is **When something goes wrong**, which has **Save the log**.
+
 On a Mac or a Linux desktop, offer to turn on **Open when I log in** or **Start when I log in** in Porter's settings. Windows and the server service start Porter without it.
 
 ## 5. Add a phone, if they want one
